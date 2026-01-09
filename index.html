@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIKINGOS - Restaurante</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Panel de Administración -->
+    <div id="adminPanel" class="admin-panel">
+        <div class="admin-header">
+            <h2><i class="fas fa-user-shield"></i> Panel de Administración</h2>
+            <button class="close-admin" onclick="toggleAdminPanel()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="admin-content">
+            <div class="admin-section">
+                <h3>Gestión de Secciones</h3>
+                <div id="sectionToggles"></div>
+            </div>
+            <div class="admin-section">
+                <h3>Gestión de Platos</h3>
+                <div class="search-box">
+                    <input type="text" id="adminSearch" placeholder="Buscar plato...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div id="dishToggles"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay para el panel de admin -->
+    <div id="adminOverlay" class="admin-overlay" onclick="toggleAdminPanel()"></div>
+
+    <!-- Modal de edición de precios -->
+    <div id="priceModal" class="modal">
+        <div class="modal-content price-modal">
+            <span class="close-modal" onclick="closePriceModal()">&times;</span>
+            <h3>Editar Precio</h3>
+            <div class="modal-body">
+                <p id="dishName"></p>
+                <div class="input-group">
+                    <label for="newPrice">Nuevo Precio (€):</label>
+                    <input type="number" id="newPrice" step="0.10" min="0">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-cancel" onclick="closePriceModal()">Cancelar</button>
+                    <button class="btn-save" onclick="savePrice()">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Navegación lateral -->
+        <nav>
+            <div class="nav-header">
+                <h1><i class="fas fa-utensils"></i> VIKINGOS</h1>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <!-- Las categorías se generarán dinámicamente -->
+            </ul>
+            <div class="nav-footer">
+                <button class="admin-toggle-btn" onclick="requestAdminAccess()">
+                    <i class="fas fa-lock"></i> Admin
+                </button>
+            </div>
+        </nav>
+
+        <!-- Contenido principal -->
+        <main>
+            <!-- Controles de vista -->
+            <div class="view-controls">
+                <div class="view-buttons">
+                    <button class="view-btn active" data-view="grid" title="Vista de Cuadrícula">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="view-btn" data-view="list" title="Vista de Lista">
+                        <i class="fas fa-list"></i>
+                    </button>
+                    <button class="view-btn" data-view="compact" title="Vista Compacta">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Buscar platos...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+
+            <!-- Secciones del menú -->
+            <div id="menuContent">
+                <!-- El contenido se generará dinámicamente desde menu-data.js -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Controles flotantes -->
+    <div class="floating-controls">
+        <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">
+            <i class="fas fa-moon"></i>
+        </button>
+        <button class="back-to-top" onclick="scrollToTop()" title="Volver arriba">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <!-- Modal de detalles del plato -->
+    <div id="itemModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeItemModal()">&times;</span>
+            <div class="modal-body">
+                <img id="modalImage" src="" alt="">
+                <div class="modal-info">
+                    <h3 id="modalTitle"></h3>
+                    <p id="modalDescription"></p>
+                    <p class="modal-price" id="modalPrice"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="menu-data.js"></script>
+    <script src="admin.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
